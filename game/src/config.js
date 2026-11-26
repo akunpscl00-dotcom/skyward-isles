@@ -1,61 +1,66 @@
-// Every tuning number and colour in one place. The playfield is a fixed 1280x720 logical area;
-// the renderer scales it to the window, so no rule below depends on the screen size.
+// Skyward Isles: every tuning number in one place, so the flight model, the world and the HUD
+// agree on units. Distances are metres, speeds metres per second, angles radians, time seconds.
 
-export const FIELD = { width: 1280, height: 720, groundY: 664 };
-
-/** The simulation's fixed step, in seconds: 60 updates a second whatever the display's rate. */
-export const STEP = 1 / 60;
-
-export const PLAYER = {
-  width: 72,
-  height: 24,
-  speed: 560,
-  invulnerable: 1.5,
+export const WORLD = {
+  size: 9000,          // the square of sea the archipelago sits in
+  grid: 220,           // terrain cells along one side
+  seaLevel: 0,
+  ceiling: 3200,       // thin air above this: the engine fades
+  seed: 7,
 };
 
-export const LIVES = 3;
-
-export const BLOCK = {
-  minWidth: 40,
-  maxWidth: 110,
-  height: 36,
-  speed: 240,
-  speedPerLevel: 30,
-  speedJitter: 90,
-  interval: 0.55,
-  intervalScale: 0.88,
-  minInterval: 0.14,
-  dodgePoints: 1,
+export const AIRCRAFT = {
+  name: 'Kestrel K-2',
+  mass: 1100,
+  maxThrust: 7600,         // newtons at full throttle, sea level
+  dragCoef: 0.62,          // quadratic drag
+  sideDrag: 2.6,           // how hard the airframe resists slipping sideways
+  liftCoef: 0.235,         // lift per (m/s)^2 at the ideal angle of attack
+  stallSpeed: 36,          // below this the wing gives up
+  cruiseSpeed: 62,
+  neverExceed: 118,
+  pitchRate: 1.15,
+  rollRate: 2.3,
+  yawRate: 0.45,
+  fuelCapacity: 100,       // litres
+  fuelBurn: 0.24,          // litres per second at full throttle
+  gearHeight: 1.55,        // wheels below the centre of mass
+  maxG: 7.5,
 };
 
-export const COIN = {
-  size: 24,
-  speed: 190,
-  speedPerLevel: 14,
-  interval: 1.4,
-  intervalJitter: 0.8,
-  points: 10,
+export const LANDING = {
+  maxSinkRate: 3.6,        // m/s down at touchdown for a clean landing
+  hardSinkRate: 6.5,       // past this the gear breaks
+  maxRoll: 0.26,
+  maxTouchdownSpeed: 58,
+  rollFriction: 0.14,
+  brakeFriction: 0.62,
 };
 
-/** Seconds of play per level, and the last level: speeds and spawn rates stop growing there. */
-export const LEVEL = { seconds: 12, max: 12 };
+export const CAMERA = {
+  chaseDistance: 13,
+  chaseHeight: 3.2,
+  stiffness: 4.5,
+  fov: 62,
+  cockpitFov: 72,
+};
 
-/** How many falling things can exist at once; the pool is allocated once, at boot. */
-export const POOL_SIZE = 64;
+export const STEP = 1 / 120;      // fixed physics step
+export const GRAVITY = 9.81;
 
 export const PALETTE = {
-  backdrop: '#11141b',
-  sky: '#1b1f2a',
-  ground: '#2a3040',
-  player: '#4fc3f7',
-  block: '#e5534b',
-  coin: '#f2c94c',
-  panel: '#252b38',
-  text: '#eef1f5',
-  muted: '#8b93a3',
+  skyTop: 0x2f6fb3,
+  skyHorizon: 0xf3c99a,
+  fog: 0xbfd6e6,
+  seaDeep: 0x14507a,
+  seaShallow: 0x2fa3a8,
+  sand: 0xe6d29a,
+  grass: 0x6d9f47,
+  forest: 0x3f6f35,
+  rock: 0x8a7f72,
+  snow: 0xf4f1ea,
+  runway: 0x3a3c42,
+  hudGreen: '#9cff8a',
+  hudAmber: '#ffc861',
+  hudRed: '#ff6a5a',
 };
-
-export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
-
-/** Where the best score is kept between visits (this browser only). */
-export const BEST_KEY = 'block-dodger.best';
