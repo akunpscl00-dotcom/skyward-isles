@@ -35,3 +35,8 @@ if (shot) {
 } else {
   game.run();
 }
+
+// Installable to the home screen: cache the game for offline play (only over http(s), never in a shot).
+if (!shot && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
