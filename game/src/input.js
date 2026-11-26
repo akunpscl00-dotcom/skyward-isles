@@ -12,6 +12,7 @@ export class Input {
     this.pressed = new Set();
     this.controls = { pitch: 0, roll: 0, yaw: 0, throttle: 0.6, brakes: false };
     this.mouse = { active: false, x: 0, y: 0, startX: 0, startY: 0 };
+    this.touchStick = null; // set by TouchControls while a thumb is on the virtual stick
     window.addEventListener('keydown', (event) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(event.code)) event.preventDefault();
       if (!this.keys.has(event.code)) this.pressed.add(event.code);
@@ -20,7 +21,7 @@ export class Input {
     window.addEventListener('keyup', (event) => this.keys.delete(event.code));
     window.addEventListener('blur', () => this.keys.clear());
     element.addEventListener('mousedown', (event) => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || event.sourceCapabilities?.firesTouchEvents) return;
       this.mouse.active = true;
       this.mouse.startX = this.mouse.x = event.clientX;
       this.mouse.startY = this.mouse.y = event.clientY;
@@ -72,6 +73,10 @@ export class Input {
       const span = Math.min(window.innerWidth, window.innerHeight) * 0.25;
       c.roll = clamp((this.mouse.x - this.mouse.startX) / span, -1, 1);
       c.pitch = clamp((this.mouse.y - this.mouse.startY) / span, -1, 1);
+    }
+    if (this.touchStick) {
+      c.roll = this.touchStick.roll;
+      c.pitch = this.touchStick.pitch;
     }
     if (this.held('ShiftLeft', 'ShiftRight', 'KeyR', 'Equal')) c.throttle = clamp(c.throttle + THROTTLE_RATE * dt, 0, 1);
     if (this.held('ControlLeft', 'ControlRight', 'KeyF', 'Minus')) c.throttle = clamp(c.throttle - THROTTLE_RATE * dt, 0, 1);

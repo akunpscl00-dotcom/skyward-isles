@@ -3,6 +3,7 @@
 import { Game } from './game.js';
 import { Ui } from './ui.js';
 import { stageShot } from './shots.js';
+import { TouchControls, goFullscreenOnce, isTouchDevice } from './touch.js';
 
 const params = new URLSearchParams(location.search);
 const shot = params.get('shot');
@@ -18,8 +19,15 @@ ui.onStart = (index) => game.startMission(index);
 ui.onRetry = () => game.startMission(game.selected);
 ui.onMenu = () => game.showTitle();
 ui.onResume = () => game.pause(false);
+ui.onRestart = () => game.startMission(game.selected);
 window.addEventListener('pointerdown', () => game.audio.wake(), { once: true });
 window.addEventListener('keydown', () => game.audio.wake(), { once: true });
+
+if (!shot && isTouchDevice()) {
+  game.touch = new TouchControls(game.input);
+  game.hud.compact = true;
+  goFullscreenOnce();
+}
 
 if (shot) {
   stageShot(game, shot);

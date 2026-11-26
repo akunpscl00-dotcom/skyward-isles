@@ -241,12 +241,14 @@ export class Hud {
     const { canvas } = this;
     const s = this.scale;
     const x = 28 * s;
-    const y = canvas.height - 190 * s;
+    // On a phone the thumb stick sits bottom-left, so the bars move up under the objective.
+    const tall = this.compact ? 90 : 140;
+    const y = this.compact ? 92 * s : canvas.height - 190 * s;
     const fuel = flight.fuel / AIRCRAFT.fuelCapacity;
     const health = Math.max(0, 100 - flight.damage) / 100;
-    this.bar(x, y, 26 * s, 140 * s, flight.throttle, GREEN, `THR ${Math.round(flight.throttle * 100)}`);
-    this.bar(x + 80 * s, y, 26 * s, 140 * s, fuel, fuel < 0.15 ? RED : AMBER, `FUEL ${flight.fuel.toFixed(0)}L`);
-    this.bar(x + 160 * s, y, 26 * s, 140 * s, health, health < 0.5 ? RED : GREEN, `AIR ${Math.round(health * 100)}%`);
+    this.bar(x, y, 26 * s, tall * s, flight.throttle, GREEN, `THR ${Math.round(flight.throttle * 100)}`);
+    this.bar(x + 80 * s, y, 26 * s, tall * s, fuel, fuel < 0.15 ? RED : AMBER, `FUEL ${flight.fuel.toFixed(0)}L`);
+    this.bar(x + 160 * s, y, 26 * s, tall * s, health, health < 0.5 ? RED : GREEN, `AIR ${Math.round(health * 100)}%`);
     const { ctx } = this;
     ctx.textAlign = 'left';
     ctx.fillStyle = flight.gLoad > AIRCRAFT.maxG ? RED : GREEN;

@@ -11,9 +11,12 @@ export class Ui {
     this.onRetry = () => {};
     this.onMenu = () => {};
     this.onResume = () => {};
+    this.onRestart = () => {};
     root.querySelector('#retry').addEventListener('click', () => this.onRetry());
     root.querySelector('#menu').addEventListener('click', () => this.onMenu());
     root.querySelector('#resume').addEventListener('click', () => this.onResume());
+    root.querySelector('#restart').addEventListener('click', () => this.onRestart());
+    root.querySelector('#hangar').addEventListener('click', () => this.onMenu());
   }
 
   hideAll() {

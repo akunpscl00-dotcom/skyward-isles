@@ -200,6 +200,10 @@ export class Game {
 
   frame(dt) {
     this.handleKeys();
+    if (this.touch) {
+      this.touch.setVisible(this.screen === SCREEN_FLYING);
+      this.touch.sync();
+    }
     this.simulate(dt);
     this.audio.update(this.flight, this.screen === SCREEN_FLYING);
     this.render(dt);
